@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+    <h2>Quiz</h2>
+    <form th:action="@{/quiz/submit}" method="post">
+        <div th:each="question : ${questions}">
+            <p th:text="${question.text}"></p>
+            <div th:each="option : ${question.options}">
+                <input type="radio" th:name="${'answer_' + question.id}" th:value="${option}" />
+                <span th:text="${option}"></span><br/>
+            </div>
+        </div>
+        <button type="submit">Submit Answers</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Edit Quiz</title>
+</head>
+<body>
+    <h2>Edit Quiz Question</h2>
+    <form th:action="@{/editQuiz}" method="post">
+        <input type="hidden" id="id" name="id" th:value="${quiz.id}">
+        <label for="questionText">Question:</label>
+        <input type="text" id="questionText" name="questionText" th:value="${quiz.questionText}" required>
+        <br>
+        <label for="options">Options (comma separated):</label>
+        <input type="text" id="options" name="options" th:value="${#strings.arrayJoin(quiz.options, ',')}" required>
+        <br>
+        <label for="correctAnswer">Correct Answer:</label>
+        <input type="text" id="correctAnswer" name="correctAnswer" th:value="${quiz.correctAnswer}" required>
+        <br>
+        <button type="submit">Save Changes</button>
+    </form>
+</body>
+</html>
